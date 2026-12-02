@@ -1,20 +1,20 @@
 <?php
 require_once "../../vendor/autoload.php";
 
-use Fize\Cache\Pool;
+use Fize\Cache\PoolSingleton;
 
 $handler = 'File';
 $config = [
     'path' => __DIR__ . '/../temp',
 ];
-new Pool($handler, $config);
+new PoolSingleton($handler, $config);
 
-$item3 = Pool::getItem('item3');
+$item3 = PoolSingleton::getItem('item3');
 $item3->set('value3');
 
-$item4 = Pool::getItem('item4');
+$item4 = PoolSingleton::getItem('item4');
 $item4->set('value4');
 
 $items = [$item3, $item4];
-$result = Pool::saveItems($items);
+$result = PoolSingleton::saveItems($items);
 var_dump($result);

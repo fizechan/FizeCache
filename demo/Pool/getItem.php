@@ -1,14 +1,14 @@
 <?php
 require_once "../../vendor/autoload.php";
 
-use Fize\Cache\Pool;
+use Fize\Cache\PoolSingleton;
 
 $handler = 'File';
 $config = [
     'path' => __DIR__ . '/../temp',
 ];
-new Pool($handler, $config);
+new PoolSingleton($handler, $config);
 
-$item = Pool::getItem('key');
+$item = PoolSingleton::getItem('key');
 $item->set('value to save');
-Pool::save($item);
+PoolSingleton::save($item);

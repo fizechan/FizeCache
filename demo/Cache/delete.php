@@ -1,7 +1,7 @@
 <?php
 require_once "../../vendor/autoload.php";
 
-use Fize\Cache\Cache;
+use Fize\Cache\CacheSingleton;
 
 $config = [
     'host'    => '192.168.56.101',
@@ -10,9 +10,9 @@ $config = [
     'expires' => null,
     'dbindex' => 15
 ];
-new Cache('Redis', $config);
+new CacheSingleton('Redis', $config);
 
-Cache::set('cfz', '我想在里面填什么都可以');
-Cache::delete('cfz');
-$cache1 = Cache::get('cfz');
+CacheSingleton::set('cfz', '我想在里面填什么都可以');
+CacheSingleton::delete('cfz');
+$cache1 = CacheSingleton::get('cfz');
 var_dump($cache1);  //null

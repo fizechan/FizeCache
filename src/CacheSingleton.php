@@ -5,16 +5,16 @@ namespace Fize\Cache;
 use DateInterval;
 
 /**
- * 简易缓存
+ * 简易缓存单例
  *
  * 遵循 PSR-16 规范，使用静态方法调用
  */
-class Cache
+class CacheSingleton
 {
     /**
      * @var CacheInterface 处理器
      */
-    private static $cache;
+    private static CacheInterface $cache;
 
     /**
      * 常规调用请先初始化

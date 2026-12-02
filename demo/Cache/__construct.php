@@ -1,7 +1,7 @@
 <?php
 require_once "../../vendor/autoload.php";
 
-use Fize\Cache\Cache;
+use Fize\Cache\CacheSingleton;
 
 //使用 Cache 静态方法前必须先 Cache 初始化
 
@@ -12,6 +12,6 @@ $config = [
     'expires' => null,
     'dbindex' => 15
 ];
-new Cache('Redis', $config);
+new CacheSingleton('Redis', $config);
 
 //可以开始使用 Cache 静态方法

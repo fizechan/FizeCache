@@ -1,7 +1,7 @@
 <?php
 require_once "../../vendor/autoload.php";
 
-use Fize\Cache\Cache;
+use Fize\Cache\CacheSingleton;
 
 $config = [
     'host'    => '192.168.56.101',
@@ -10,6 +10,6 @@ $config = [
     'expires' => null,
     'dbindex' => 15
 ];
-new Cache('Redis', $config);
+new CacheSingleton('Redis', $config);
 
-Cache::clear();  //cache 被清空
+CacheSingleton::clear();  //cache 被清空

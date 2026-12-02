@@ -22,8 +22,8 @@
     "ext-memcache": "*",
     "ext-memcached": "*",
     "ext-redis": "*",
-    "fize/database": "^4.0.0",
-    "fize/io": "^9.0.0"
+    "fize/database": "*",
+    "fize/io": "*"
   },
   "autoload-dev": {
     "psr-4": {
@@ -31,8 +31,8 @@
     }
   },
   "require-dev": {
-    "fize/database": "^4.0.0",
-    "fize/io": "^9.0.0",
+    "fize/database": "*",
+    "fize/io": "*",
     "phpunit/phpunit": "^9.6.34"
   }
 }

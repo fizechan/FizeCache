@@ -18,12 +18,12 @@ class Item implements ItemInterface
     /**
      * @var string 键名
      */
-    protected $key;
+    protected string $key;
 
     /**
      * @var bool 是否命中
      */
-    protected $isHit = false;
+    protected bool $isHit = false;
 
     /**
      * @var mixed 缓存值
@@ -33,7 +33,7 @@ class Item implements ItemInterface
     /**
      * @var int|null 过期时间戳
      */
-    protected $expires = null;
+    protected ?int $expires = null;
 
     /**
      * 构造
@@ -133,7 +133,7 @@ class Item implements ItemInterface
      * @return int|null 返回 null 表示永不过期
      * @internal 外部不应直接调用该方法
      */
-    public function getExpires()
+    public function getExpires(): ?int
     {
         return $this->expires;
     }
